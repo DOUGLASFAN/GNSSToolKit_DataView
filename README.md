@@ -121,3 +121,127 @@ make
 ## 许可证
 
 [MIT License](LICENSE)
+
+# GNSSToolKit_DataView
+
+GNSSToolKit_DataView is a GNSS (Global Navigation Satellite System) data visualization tool developed based on Qt. It is mainly used for parsing, processing, and displaying GPS data in NMEA format.
+
+## Features
+
+- **NMEA Data Parsing**: Supports parsing of multiple NMEA message types, including GPGGA, GPRMC, GPGSA, and GPGSV
+- **Data Visualization**: Intuitively displays GPS positioning information through a table view
+- **Data Replay**: Supports replay functionality of NMEA data to simulate real-time data reception
+- **Chinese Interface**: Supports Chinese display, including Chinese descriptions of positioning quality and other information
+
+## Technical Architecture
+
+The project adopts object-oriented design and mainly includes the following modules:
+
+1. **Entity Class Module**: Located in the `entity/` directory, containing entity classes for various NMEA message types
+   - `NMEA`: Main data class containing various types of NMEA messages
+   - `GPGGA`: Parses Global Positioning System Fix Data
+   - `GPRMC`: Parses Recommended Minimum Specific GPS/Transit Data
+   - `GPGSA`: Parses GPS DOP and Active Satellites data
+   - `GPGSV`: Parses GPS Satellites in View data
+
+2. **Main Interface Module**: Contains the `MainWindow` class, responsible for user interface display and interaction
+
+3. **Data Processing Module**: Contains the `nmeaprocessor` class for processing NMEA data
+
+## Environment Requirements
+
+- Qt 6.8.2 or higher
+- MSVC 2022 64-bit compiler
+- Windows operating system
+
+## Building and Running
+
+### Building with Qt Creator
+
+1. Open Qt Creator
+2. Select "File" -> "Open File or Project"
+3. Choose the `GNSSToolKit_DataView.pro` file in the project root directory
+4. Select a build kit (recommended: Desktop Qt 6.8.2 MSVC2022 64bit)
+5. Click "Build" -> "Build Project GNSSToolKit_DataView"
+6. After successful build, click the "Run" button to start the program
+
+### Command Line Build
+
+```bash
+# Execute in the project root directory
+qmake GNSSToolKit_DataView.pro
+make
+```
+
+## Usage Instructions
+
+### Opening NMEA Data Files
+
+After launching the program, you can load NMEA data files for parsing and display through the "Data Replay" function in the menu bar.
+
+### Data Display
+
+The program displays the following key GPS information in a table view:
+
+- Latitude
+- Longitude
+- Position quality
+- Fix mode
+- Altitude
+- UTC time
+- UTC date
+
+### Data Replay
+
+Click the "Data Replay" button in the menu bar. The program will display NMEA data line by line at preset time intervals, simulating the effect of receiving GPS data in real-time.
+
+## Code Structure
+
+```
+├── entity/                  # Directory for entity classes containing various NMEA message types
+│   ├── gpgga.cpp/h          # GPGGA message parsing class
+│   ├── gprmc.cpp/h          # GPRMC message parsing class
+│   ├── gpgsa.cpp/h          # GPGSA message parsing class
+│   ├── gpgsv.cpp/h          # GPGSV message parsing class
+│   └── nmea.cpp/h           # Main NMEA data class
+├── main.cpp                 # Program entry file
+├── mainwindow.cpp/h         # Main window class
+├── mainwindow.ui            # Main window UI design file
+├── nmea.cpp/h               # NMEA related functions
+├── nmeaprocessor.cpp/h      # NMEA data processor
+├── GNSSToolKit_DataView.pro # Qt project file
+└── README.md                # Project documentation
+```
+
+## Core Function Analysis
+
+### NMEA Data Parsing
+
+The project uses dedicated entity classes to parse different types of NMEA messages. Each message type has a corresponding `fromString` static method for parsing data from strings.
+
+### Data Visualization Display
+
+The `updateNameTableView` method in the `MainWindow` class is responsible for updating parsed NMEA data to the table view, including converting values such as positioning quality to Chinese descriptions.
+
+### Data Replay Mechanism
+
+The program uses Qt's `QTimer` class to implement timed data updates, controlling the line-by-line display of data through the `timeroutCallback` method to achieve the data replay effect.
+
+## Extended Development
+
+For feature expansion, consider the following directions:
+
+1. Add map display functionality to intuitively show location information
+2. Implement data statistics and analysis functions
+3. Support parsing of more types of NMEA messages
+4. Add data export functionality
+
+## Notes
+
+- The program currently only supports processing NMEA data in standard format
+- Some features may still be under development; if you encounter issues, please check if the data format is correct
+- For NMEA data file examples, refer to the `NMEA数据.TXT` file in the project root directory
+
+## License
+
+[MIT License](LICENSE)
